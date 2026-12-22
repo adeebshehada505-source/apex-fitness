@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة APEX الذكية المجانية | APEX GYM</title>
+<meta name="description" content="احسب السعرات التقريبية، BMR، BMI، واحتياجك اليومي من البروتين والكارب والدهون خلال أقل من دقيقة. حاسبة مجانية من APEX GYM في السقيلبية.">
+<meta name="theme-color" content="#0D0D0D">
+<meta property="og:title" content="حاسبة APEX الذكية المجانية | APEX GYM">
+<meta property="og:description" content="احسب السعرات التقريبية، BMR، BMI، واحتياجك اليومي من البروتين والكارب والدهون خلال أقل من دقيقة.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SY">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#D4AF37; --gold-soft:rgba(212,175,55,.14); --gold-line:rgba(212,175,55,.35);
+  --black:#0D0D0D; --char:#2B2B2B; --panel:#161616; --panel2:#1E1E1E;
+  --white:#FFFFFF; --muted:#A9A9A9; --error:#FF6B6B;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Almarai",system-ui,sans-serif; background:var(--black); color:var(--white);
+  line-height:1.6; min-height:100vh;
+  background-image:
+    radial-gradient(1200px 500px at 85% -10%, rgba(212,175,55,.10), transparent 60%),
+    linear-gradient(135deg, transparent 0 62%, rgba(212,175,55,.05) 62% 63%, transparent 63% 66%, rgba(212,175,55,.04) 66% 67%, transparent 67%);
+  background-attachment:fixed;
+}
+.num,.en{font-family:"Rajdhani","Almarai",sans-serif;font-feature-settings:"tnum"}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 18px 48px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 22px;border-bottom:1px solid var(--char)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white)}
+.brand svg{width:42px;height:38px;flex:none}
+.brand .wm{display:flex;flex-direction:column;line-height:1;direction:ltr;text-align:left}
+.brand .wm b{font-family:"Rajdhani";font-weight:700;font-size:24px;letter-spacing:.14em}
+.brand .wm small{font-family:"Rajdhani";font-weight:600;font-size:11px;letter-spacing:.42em;color:var(--gold);margin-top:3px}
+.top .free{font-size:12px;color:var(--gold);border:1px solid var(--gold-line);padding:5px 12px;border-radius:99px;white-space:nowrap}
+
+/* hero */
+.hero{padding:30px 0 22px}
+.hero h1{font-weight:800;font-size:clamp(26px,6vw,42px);line-height:1.3}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#D6D6D6;font-size:clamp(15px,3.6vw,18px);margin-top:10px;max-width:640px}
+
+/* layout */
+.grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+  #result{position:sticky;top:18px}}
+
+.card{background:var(--panel);border:1px solid var(--char);border-radius:var(--r);padding:22px 18px}
+@media(min-width:600px){.card{padding:26px 24px}}
+
+.adult{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);padding:6px 12px;border-radius:8px;margin-bottom:18px}
+
+.field{margin-bottom:20px}
+.field>label,.field>.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.field .hint{font-weight:400;color:var(--muted);font-size:12.5px;margin-inline-start:6px}
+
+.seg{display:grid;gap:8px}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg.three{grid-template-columns:1fr 1fr 1fr}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:10px 8px;
+  border:1px solid #333;border-radius:10px;background:var(--panel2);cursor:pointer;font-size:14.5px;line-height:1.35;transition:.15s;user-select:none}
+.opt input:checked+span{border-color:var(--gold);background:var(--gold-soft);color:var(--gold);font-weight:700;box-shadow:inset 0 0 0 1px var(--gold)}
+.opt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+
+.act{display:grid;gap:8px}
+.act .opt span{justify-content:space-between;text-align:right;padding:12px 14px;gap:10px}
+.act .opt span em{font-style:normal;font-family:"Rajdhani";font-weight:700;font-size:15px;color:var(--muted);direction:ltr}
+.act .opt input:checked+span em{color:var(--gold)}
+.act .opt span i{font-style:normal}
+.act .opt span i small{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:2px}
+
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nums .field{margin-bottom:0}
+.nums label{font-size:13.5px !important}
+.inp{position:relative}
+.inp input{width:100%;height:52px;border-radius:10px;border:1px solid #333;background:var(--panel2);color:var(--white);
+  font-family:"Rajdhani","Almarai";font-size:22px;font-weight:600;text-align:center;padding:0 8px 0 30px;direction:ltr}
+.inp input::placeholder{color:#555}
+.inp input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.inp .u{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px;pointer-events:none}
+.range{display:block;color:var(--muted);font-size:11.5px;margin-top:5px;text-align:center}
+.bad .inp input{border-color:var(--error)}
+.bad .opt span{border-color:rgba(255,107,107,.6)}
+
+.err{display:none;margin:4px 0 14px;padding:11px 14px;border-radius:10px;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.45);color:#FFB3B3;font-size:14px}
+.err.show{display:block}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:12px;
+  background:var(--gold);color:var(--black);font-family:"Almarai";font-weight:800;font-size:18px;cursor:pointer;text-decoration:none;transition:.15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:22px;height:22px;flex:none}
+.disc{color:var(--muted);font-size:12.5px;margin-top:12px;line-height:1.7}
+
+/* result */
+.empty{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--muted);text-align:center;border:1px dashed #3a3a3a;border-radius:12px}
+.empty svg{width:54px;opacity:.35}
+.out{display:none}
+.out.show{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.headline{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--char)}
+.headline .k{color:var(--muted);font-size:14px}
+.big{display:flex;align-items:baseline;gap:8px;direction:rtl}
+.big .num{font-size:clamp(54px,15vw,76px);font-weight:700;line-height:1;color:var(--gold)}
+.big .u{font-size:16px;color:#D6D6D6}
+.badge{display:inline-block;padding:7px 14px;border-radius:99px;background:var(--gold);color:var(--black);font-weight:800;font-size:14px;margin-bottom:8px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.st{background:var(--panel2);border:1px solid #2c2c2c;border-radius:12px;padding:14px 10px;text-align:center}
+.st .t{font-size:12.5px;color:var(--muted);line-height:1.4;min-height:35px;display:flex;align-items:center;justify-content:center}
+.st .v{font-family:"Rajdhani";font-weight:700;font-size:clamp(24px,6.4vw,30px);line-height:1.1;margin-top:6px}
+.st .s{font-size:12px;color:var(--muted)}
+.st .tag{display:inline-block;font-size:11.5px;margin-top:6px;padding:3px 8px;border-radius:6px;background:var(--gold-soft);color:var(--gold);line-height:1.4}
+.st .tag.warn{background:rgba(255,170,60,.13);color:#FFBF66}
+.st .tag.hi{background:rgba(255,107,107,.13);color:#FF9C9C}
+
+h3.sec{font-size:16px;font-weight:800;margin:24px 0 2px;display:flex;align-items:center;gap:8px}
+h3.sec::before{content:"";width:4px;height:18px;background:var(--gold);border-radius:2px}
+.macro .st{border-top:3px solid var(--gold)}
+.macro .st .v{color:var(--white)}
+.macro .st .v small{font-size:15px;color:var(--muted);font-weight:600;margin-inline-start:2px}
+
+.note{margin-top:20px;padding:14px 16px;border-radius:12px;background:#121212;border-inline-start:3px solid var(--gold);font-size:14px;color:#DADADA;line-height:1.8}
+.note p+p{margin-top:6px;color:var(--muted);font-size:13px}
+
+.cta{margin-top:22px;padding-top:22px;border-top:1px solid var(--char)}
+.cta p{color:#CFCFCF;font-size:14px;margin-top:12px;text-align:center;line-height:1.8}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--char);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#777;font-size:12.5px}
+footer a{color:var(--gold);text-decoration:none}
+
+@media(max-width:380px){
+  .nums{gap:7px}.inp input{font-size:19px;padding-left:24px}.inp .u{left:6px;font-size:11px}
+  .cards{gap:7px}.st{padding:12px 6px}.opt span{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="../" aria-label="APEX GYM">
+      <svg viewBox="0 0 200 180" aria-hidden="true"><g fill="#D4AF37" transform="translate(18.5 15)"><path d="M82 0 L163 150 L126 134 L82 52 L52 94 L25 105 Z"/><path d="M16 122 L76 96 L81 89 L92 110 L0 150 Z"/></g></svg>
+      <span class="wm"><b>APEX</b><small>GYM</small></span>
+    </a>
+    <span class="free">مجانية بالكامل</span>
+  </header>
+
+  <section class="hero">
+    <h1>حاسبة <span class="en">APEX</span> الذكية المجانية</h1>
+    <p>احسب السعرات التقريبية، <span class="en">BMR</span>، <span class="en">BMI</span>، واحتياجك اليومي من البروتين والكارب والدهون خلال أقل من دقيقة.</p>
+  </section>
+
+  <main class="grid">
+    <!-- FORM -->
+    <form class="card" id="calc" novalidate autocomplete="off">
+      <div class="adult">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
+        للأشخاص البالغين <span class="num">18</span> سنة فما فوق
+      </div>
+
+      <div class="field" id="f-sex">
+        <span class="lbl">الجنس</span>
+        <div class="seg two" role="radiogroup" aria-label="الجنس">
+          <label class="opt"><input type="radio" name="sex" value="m"><span>ذكر</span></label>
+          <label class="opt"><input type="radio" name="sex" value="f"><span>أنثى</span></label>
+        </div>
+      </div>
+
+      <div class="nums">
+        <div class="field" id="f-age">
+          <label for="age">العمر</label>
+          <div class="inp"><input id="age" name="age" type="text" inputmode="numeric" placeholder="25" maxlength="3"><span class="u">سنة</span></div>
+          <span class="range">من 18 لـ 80</span>
+        </div>
+        <div class="field" id="f-height">
+          <label for="height">الطول</label>
+          <div class="inp"><input id="height" name="height" type="text" inputmode="numeric" placeholder="175" maxlength="3"><span class="u">سم</span></div>
+          <span class="range">من 130 لـ 230</span>
+        </div>
+        <div class="field" id="f-weight">
+          <label for="weight">الوزن</label>
+          <div class="inp"><input id="weight" name="weight" type="text" inputmode="decimal" placeholder="75.5" maxlength="6"><span class="u">كغ</span></div>
+          <span class="range">من 35 لـ 250</span>
+        </div>
+      </div>
+      <div style="height:20px"></div>
+
+      <div class="field" id="f-act">
+        <span class="lbl">مستوى النشاط اليومي</span>
+        <div class="act" role="radiogroup" aria-label="مستوى النشاط اليومي">
+          <label class="opt"><input type="radio" name="act" value="1.2"><span><i>قليل جداً<small>عمل مكتبي وقليل الحركة</small></i><em>×1.2</em></span></label>
+          <label class="opt"><input type="radio" name="act" value="1.375"><span><i>خفيف<small>تمرين 1–3 أيام بالأسبوع</small></i><em>×1.375</em></span></label>
+          <label class="opt"><input type="radio" name="act" value="1.55"><span><i>متوسط<small>تمرين 3–5 أيام بالأسبوع</small></i><em>×1.55</em></span></label>
+          <label class="opt"><input type="radio" name="act" value="1.725"><span><i>عالٍ<small>تمرين قوي 6–7 أيام أو نشاط رياضي مرتفع</small></i><em>×1.725</em></span></label>
+        </div>
+      </div>
+
+      <div class="field" id="f-goal">
+        <span class="lbl">الهدف</span>
+        <div class="seg three" role="radiogroup" aria-label="الهدف">
+          <label class="opt"><input type="radio" name="goal" value="cut"><span>خسارة الدهون</span></label>
+          <label class="opt"><input type="radio" name="goal" value="maintain"><span>الثبات</span></label>
+          <label class="opt"><input type="radio" name="goal" value="bulk"><span>زيادة الوزن والكتلة العضلية</span></label>
+        </div>
+      </div>
+
+      <div class="err" id="err" role="alert">أدخل جميع البيانات بشكل صحيح قبل الحساب.</div>
+
+      <button class="btn" type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></svg>
+        احسب احتياجاتي الآن
+      </button>
+      <p class="disc">النتائج تقديرية للاسترشاد وليست بديلاً عن تقييم طبي أو غذائي فردي، و<span class="en">BMI</span> لا يفرّق بين الدهون والكتلة العضلية.</p>
+    </form>
+
+    <!-- RESULT -->
+    <section class="card" id="result" aria-live="polite">
+      <div class="empty" id="empty">
+        <svg viewBox="0 0 200 180" aria-hidden="true"><g fill="#D4AF37" transform="translate(18.5 15)"><path d="M82 0 L163 150 L126 134 L82 52 L52 94 L25 105 Z"/><path d="M16 122 L76 96 L81 89 L92 110 L0 150 Z"/></g></svg>
+        <span>نتيجتك ستظهر هنا</span>
+      </div>
+
+      <div class="out" id="out">
+        <div class="headline">
+          <div>
+            <div class="k">سعرات الهدف اليومية</div>
+            <div class="big"><span class="num" id="r-target">0</span><span class="u">سعرة / يوم</span></div>
+          </div>
+          <span class="badge" id="r-goal">—</span>
+        </div>
+
+        <div class="cards">
+          <div class="st"><div class="t">BMR (الحرق الأساسي)</div><div class="v" id="r-bmr">0</div><div class="s">سعرة</div></div>
+          <div class="st"><div class="t">سعرات الثبات (TDEE تقريبي)</div><div class="v" id="r-tdee">0</div><div class="s">سعرة</div></div>
+          <div class="st"><div class="t">BMI</div><div class="v" id="r-bmi">0</div><span class="tag" id="r-bmic">—</span></div>
+        </div>
+
+        <h3 class="sec">الماكروز اليومية المقترحة</h3>
+        <div class="cards macro">
+          <div class="st"><div class="t">بروتين</div><div class="v"><span id="r-p">0</span><small>غ</small></div></div>
+          <div class="st"><div class="t">كارب</div><div class="v"><span id="r-c">0</span><small>غ</small></div></div>
+          <div class="st"><div class="t">دهون</div><div class="v"><span id="r-f">0</span><small>غ</small></div></div>
+        </div>
+
+        <div class="note">
+          <p id="r-note"></p>
+          <p>الأرقام تقديرية وقد تحتاج للتعديل حسب الوزن، الأداء، الجوع، والنشاط الفعلي خلال الأسابيع التالية.</p>
+        </div>
+
+        <div class="cta">
+          <a class="btn" id="cta" href="https://wa.me/963985301804" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.2-.4-.3z"/></svg>
+            اشترك بنادي APEX GYM
+          </a>
+          <p>الحاسبة بتعطيك نقطة بداية، ومدرّبك بنادي APEX GYM بيضبط التدريب والتغذية حسب جسمك وهدفك.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span class="en">APEX GYM</span> · السقيلبية</span>
+    <span>الحسابات بتصير على جهازك فقط، وما بينحفظ أو بينبعت أي شي.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var GOALS = {
+    cut:      {name:"خسارة الدهون", factor:0.85, protein:2.0, note:"تم استخدام عجز تقريبي 15% كنقطة بداية."},
+    maintain: {name:"الثبات",       factor:1.00, protein:1.8, note:"سعرات الهدف مساوية تقريباً لسعرات الثبات."},
+    bulk:     {name:"زيادة الوزن والكتلة العضلية", factor:1.10, protein:1.8, note:"تم استخدام فائض تقريبي 10% كنقطة بداية."}
+  };
+  var ACT = {"1.2":1.2, "1.375":1.375, "1.55":1.55, "1.725":1.725};
+
+  // Accept Arabic-Indic / Persian digits and Arabic or regular decimal comma.
+  function norm(s){
+    return String(s||"").trim()
+      .replace(/[\u0660-\u0669]/g, function(d){return d.charCodeAt(0)-0x0660;})
+      .replace(/[\u06F0-\u06F9]/g, function(d){return d.charCodeAt(0)-0x06F0;})
+      .replace(/[\u066B,،]/g, ".");
+  }
+  function num(id, min, max, allowDecimal){
+    var s = norm(document.getElementById(id).value);
+    var re = allowDecimal ? /^\d+(\.\d+)?$/ : /^\d+$/;
+    if(!re.test(s)) return null;
+    var v = parseFloat(s);
+    return (v >= min && v <= max) ? v : null;
+  }
+  function radio(name){
+    var el = document.querySelector('input[name="'+name+'"]:checked');
+    return el ? el.value : null;
+  }
+
+  function compute(d){
+    var bmr = 10*d.weight + 6.25*d.height - 5*d.age + (d.sex === "m" ? 5 : -161);
+    var tdee = bmr * d.activity;
+    var g = GOALS[d.goal];
+    var target = tdee * g.factor;
+    var protein = d.weight * g.protein;
+    var fat = d.weight * 0.8;
+    var carbs = Math.max(0, (target - protein*4 - fat*9) / 4);
+    var m = d.height / 100;
+    var bmi = d.weight / (m*m);
+    var bmiCat = bmi < 18.5 ? "أقل من النطاق الطبيعي"
+               : bmi < 25   ? "ضمن النطاق الطبيعي"
+               : bmi < 30   ? "أعلى من النطاق الطبيعي"
+               :              "مرتفع";
+    return {bmr:bmr, tdee:tdee, target:target, protein:protein, fat:fat, carbs:carbs, bmi:bmi, bmiCat:bmiCat, goal:g};
+  }
+  // Rounding happens only for display.
+  var r10 = function(x){ return Math.round(x/10)*10; };
+  var fmt = function(x){ return x.toLocaleString("en-US"); };
+  window.APEXCalc = {compute:compute, r10:r10};
+
+  var form = document.getElementById("calc");
+  var err = document.getElementById("err");
+
+  function mark(id, ok){ document.getElementById(id).classList.toggle("bad", !ok); }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var d = {
+      sex: radio("sex"),
+      age: num("age", 18, 80, false),
+      height: num("height", 130, 230, false),
+      weight: num("weight", 35, 250, true),
+      activity: ACT[radio("act")] || null,
+      goal: GOALS[radio("goal")] ? radio("goal") : null
+    };
+    mark("f-sex", d.sex); mark("f-age", d.age !== null); mark("f-height", d.height !== null);
+    mark("f-weight", d.weight !== null); mark("f-act", d.activity); mark("f-goal", d.goal);
+    if(!d.sex || d.age === null || d.height === null || d.weight === null || !d.activity || !d.goal){
+      err.classList.add("show");
+      err.scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    err.classList.remove("show");
+
+    var r = compute(d);
+    document.getElementById("r-target").textContent = fmt(r10(r.target));
+    document.getElementById("r-goal").textContent = r.goal.name;
+    document.getElementById("r-bmr").textContent = fmt(Math.round(r.bmr));
+    document.getElementById("r-tdee").textContent = fmt(r10(r.tdee));
+    document.getElementById("r-bmi").textContent = r.bmi.toFixed(1);
+    var tag = document.getElementById("r-bmic");
+    tag.textContent = r.bmiCat;
+    tag.className = "tag" + (r.bmi >= 30 ? " hi" : (r.bmi < 18.5 || r.bmi >= 25) ? " warn" : "");
+    document.getElementById("r-p").textContent = Math.round(r.protein);
+    document.getElementById("r-c").textContent = Math.round(r.carbs);
+    document.getElementById("r-f").textContent = Math.round(r.fat);
+    document.getElementById("r-note").textContent = r.goal.note;
+
+    var msg = "مرحباً، استخدمت حاسبة APEX الذكية وبدي أعرف تفاصيل الاشتراك بنادي APEX GYM.";
+    document.getElementById("cta").href = "https://wa.me/963985301804?text=" + encodeURIComponent(msg);
+
+    document.getElementById("empty").style.display = "none";
+    var out = document.getElementById("out");
+    out.classList.remove("show"); void out.offsetWidth; out.classList.add("show");
+
+    if(window.matchMedia("(max-width: 899px)").matches){
+      setTimeout(function(){
+        document.getElementById("result").scrollIntoView({behavior:"smooth", block:"start"});
+      }, 60);
+    }
+  });
+
+  // Clear the red state as soon as the visitor fixes a field.
+  form.addEventListener("input", function(e){
+    var f = e.target.closest(".field"); if(f) f.classList.remove("bad");
+  });
+  form.addEventListener("change", function(e){
+    var f = e.target.closest(".field"); if(f) f.classList.remove("bad");
+  });
+})();
+</script>
+</body>
+</html>
