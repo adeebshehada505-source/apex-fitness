@@ -40,7 +40,9 @@ body{
 .brand svg{width:42px;height:38px;flex:none}
 .brand .wm{display:flex;flex-direction:column;line-height:1;direction:ltr;text-align:left}
 .brand .wm b{font-family:"Rajdhani";font-weight:700;font-size:24px;letter-spacing:.14em}
-.brand .wm small{font-family:"Rajdhani";font-weight:600;font-size:11px;letter-spacing:.42em;color:var(--gold);margin-top:3px}
+.brand .wm svg.apex{width:96px;height:auto;display:block}
+.brand .wm{align-items:center}
+.brand .wm small{font-family:"Rajdhani";font-weight:600;font-size:11px;letter-spacing:.5em;color:var(--gold);margin-top:6px;padding-left:.5em}
 .top .free{font-size:12px;color:var(--gold);border:1px solid var(--gold-line);padding:5px 12px;border-radius:99px;white-space:nowrap}
 
 /* hero */
@@ -126,6 +128,28 @@ body{
 .st .tag.warn{background:rgba(255,170,60,.13);color:#FFBF66}
 .st .tag.hi{background:rgba(255,107,107,.13);color:#FF9C9C}
 
+
+/* BMI scale */
+.bmi{margin-top:16px;background:var(--panel2);border:1px solid #2c2c2c;border-radius:12px;padding:16px 14px 14px}
+.bmi .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bmi .hd b{font-size:14.5px}
+.bmi .hd span{font-size:12.5px;color:var(--muted)}
+.scale{position:relative;direction:ltr;margin:44px 2px 0}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%}
+.bar .z1{background:#5DA9E9}.bar .z2{background:#3FBF7F}.bar .z3{background:#F2A53A}.bar .z4{background:#E5574F}
+.ticks{position:relative;height:18px;margin-top:4px;font-family:"Rajdhani";font-weight:600;font-size:12.5px;color:#BDBDBD}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.zones{display:flex;direction:ltr;margin-top:2px}
+.zones div{font-size:12.5px;text-align:center;line-height:1.35;color:var(--muted);padding:0 2px}
+.zones .on{color:var(--white);font-weight:700}
+.pin{position:absolute;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:left .6s cubic-bezier(.2,.8,.2,1)}
+.pin b{font-family:"Rajdhani";font-weight:700;font-size:15px;background:var(--white);color:var(--black);padding:1px 9px;border-radius:7px;line-height:1.4;white-space:nowrap}
+.pin::after{content:"";width:0;height:0;border:6px solid transparent;border-top:7px solid var(--white);border-bottom:0}
+.pin .line{display:none}
+.ideal{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(63,191,127,.09);border:1px solid rgba(63,191,127,.3);font-size:13.5px;line-height:1.75;color:#DDEFE5}
+.ideal strong{color:#7FE0AE;font-family:"Rajdhani","Almarai";font-size:15px}
+
 h3.sec{font-size:16px;font-weight:800;margin:24px 0 2px;display:flex;align-items:center;gap:8px}
 h3.sec::before{content:"";width:4px;height:18px;background:var(--gold);border-radius:2px}
 .macro .st{border-top:3px solid var(--gold)}
@@ -153,7 +177,7 @@ footer a{color:var(--gold);text-decoration:none}
   <header class="top">
     <div class="brand" aria-label="APEX GYM">
       <svg viewBox="0 0 200 180" aria-hidden="true"><g fill="#D4AF37" transform="translate(18.5 15)"><path d="M82 0 L163 150 L126 134 L82 52 L52 94 L25 105 Z"/><path d="M16 122 L76 96 L81 89 L92 110 L0 150 Z"/></g></svg>
-      <span class="wm"><b>APEX</b><small>GYM</small></span>
+      <span class="wm"><svg class="apex" viewBox="0 0 303 48" aria-hidden="true"><g fill="#FFFFFF"><path d="M0 48 L27 0 H40 L68 48 H55 L33.5 11.5 L13 48 Z"/><path d="M87 0 H126 C138 0 144 5 144 15 C144 25 138 30 126 30 H98 V48 H87 V20 H125 C130 20 133 19 133 15 C133 11 130 10 125 10 H87 Z"/><path d="M167 0 H222 V10 H167 Z M167 19 H222 V29 H167 Z M167 38 H222 V48 H167 Z"/><path d="M243 0 H258 L272.5 16 L287 0 H303 L280.5 24 L303 48 H287 L272.5 32 L258 48 H243 L265 24 Z"/></g></svg><small>GYM</small></span>
     </div>
     <span class="free">مجانية بالكامل</span>
   </header>
@@ -248,6 +272,18 @@ footer a{color:var(--gold);text-decoration:none}
           <div class="st"><div class="t">BMI</div><div class="v" id="r-bmi">0</div><span class="tag" id="r-bmic">—</span></div>
         </div>
 
+
+        <div class="bmi" id="bmi-box">
+          <div class="hd"><b>وين رقمك على مقياس BMI؟</b><span>الطبيعي للبالغين: من <span class="num">18.5</span> لـ <span class="num">24.9</span></span></div>
+          <div class="scale">
+            <div class="pin" id="bmi-pin" style="left:0%"><b id="bmi-pin-v">0</b></div>
+            <div class="bar" id="bmi-bar"></div>
+          </div>
+          <div class="ticks" id="bmi-ticks"></div>
+          <div class="zones" id="bmi-zones"></div>
+          <div class="ideal" id="bmi-ideal"></div>
+        </div>
+
         <h3 class="sec">الماكروز اليومية المقترحة</h3>
         <div class="cards macro">
           <div class="st"><div class="t">بروتين</div><div class="v"><span id="r-p">0</span><small>غ</small></div></div>
@@ -327,6 +363,33 @@ footer a{color:var(--gold);text-decoration:none}
   var fmt = function(x){ return x.toLocaleString("en-US"); };
   window.APEXCalc = {compute:compute, r10:r10};
 
+
+  // BMI scale: 15 to 40, low on the left.
+  var SMIN=15, SMAX=40;
+  var ZONES=[[SMIN,18.5,"z1","أقل"],[18.5,25,"z2","طبيعي"],[25,30,"z3","أعلى"],[30,SMAX,"z4","مرتفع"]];
+  var pct=function(v){ return (Math.min(SMAX,Math.max(SMIN,v))-SMIN)/(SMAX-SMIN)*100; };
+  var pinPct=function(v){ return Math.min(95,Math.max(5,pct(v))); };
+  (function buildScale(){
+    var bar=document.getElementById("bmi-bar"), zn=document.getElementById("bmi-zones"), tk=document.getElementById("bmi-ticks");
+    ZONES.forEach(function(z){
+      var w=(z[1]-z[0])/(SMAX-SMIN)*100;
+      var i=document.createElement("i"); i.className=z[2]; i.style.width=w+"%"; bar.appendChild(i);
+      var d=document.createElement("div"); d.style.width=w+"%"; d.textContent=z[3]; d.dataset.z=z[2]; zn.appendChild(d);
+    });
+    [18.5,25,30].forEach(function(v){
+      var s=document.createElement("span"); s.style.left=pct(v)+"%"; s.textContent=v; tk.appendChild(s);
+    });
+  })();
+  function showScale(bmi, heightCm){
+    document.getElementById("bmi-pin").style.left=pinPct(bmi)+"%";
+    document.getElementById("bmi-pin-v").textContent=bmi.toFixed(1);
+    var zone = bmi<18.5?"z1":bmi<25?"z2":bmi<30?"z3":"z4";
+    Array.prototype.forEach.call(document.querySelectorAll("#bmi-zones div"),function(d){ d.classList.toggle("on", d.dataset.z===zone); });
+    var m=heightCm/100, lo=Math.round(18.5*m*m), hi=Math.round(24.9*m*m);
+    document.getElementById("bmi-ideal").innerHTML =
+      "حسب طولك (<span class=\"num\">"+heightCm+"</span> سم)، الوزن اللي بيعطي BMI طبيعي تقريباً بين <strong>"+lo+"</strong> و <strong>"+hi+"</strong> كغ.";
+  }
+
   var form = document.getElementById("calc");
   var err = document.getElementById("err");
 
@@ -360,6 +423,7 @@ footer a{color:var(--gold);text-decoration:none}
     var tag = document.getElementById("r-bmic");
     tag.textContent = r.bmiCat;
     tag.className = "tag" + (r.bmi >= 30 ? " hi" : (r.bmi < 18.5 || r.bmi >= 25) ? " warn" : "");
+    showScale(r.bmi, d.height);
     document.getElementById("r-p").textContent = Math.round(r.protein);
     document.getElementById("r-c").textContent = Math.round(r.carbs);
     document.getElementById("r-f").textContent = Math.round(r.fat);
